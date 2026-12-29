@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A dependency-free starter kit with salon enquiries, a product catalogue, and a restaurant counter calculator. All data is fictional.">
+  <title>Small Business Website Starter Kit</title>
+  <link rel="icon" href="src/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="src/styles.css">
+  <script src="src/app.js" type="module"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="wrap bar-in">
+    <a href="#main" class="identity"><span class="mark" aria-hidden="true">SB</span><span><strong>Small Business</strong><small>Website Starter Kit</small></span></a>
+    <nav aria-label="Demo navigation"><a href="#salon">Salon</a><a href="#catalogue">Catalogue</a><a href="#pos">Counter</a></nav>
+  </div>
+</header>
+<main id="main">
+  <div class="hero-page">
+    <div class="wrap">
+      <span class="eyebrow">Free, lightweight starter • Demo only</span>
+      <h1>Three useful workflows for small businesses.</h1>
+      <p class="dek">Start with a working example rather than a blank page. Adapt the sample service menu, product catalogue or counter calculator to your own project. No account, database, or external service is required.</p>
+      <div class="tags"><a href="#salon">01 Service enquiries</a><a href="#catalogue">02 Product catalogue</a><a href="#pos">03 Sales calculator</a></div>
+      <p class="demo-banner">All business names, products, prices and transactions are fictional. Nothing is sent or saved to a server.</p>
+    </div>
+  </div>
+  <section class="block" id="salon">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">01 • Appointment enquiries</span>
+        <h2>Help customers ask for an appointment.</h2>
+        <p class="dek">Choose a service and preferred day/time. Generate a concise enquiry the visitor can copy into their own message.</p>
+        <p class="note">A request is not a confirmed booking. The business must confirm availability.</p>
+      </div>
+      <div class="panel" aria-labelledby="salonHeading">
+        <span class="tag">Sample service menu</span>
+        <h3 id="salonHeading">Fictional salon</h3>
+        <div class="field"><label for="salonService">Choose a service</label><select id="salonService"></select></div>
+        <div class="rows">
+          <div class="field"><label for="salonDay">Preferred day</label><select id="salonDay"></select></div>
+          <div class="field"><label for="salonTime">Preferred time</label><select id="salonTime"></select></div>
+        </div>
+        <button id="salonBtn" type="button">Preview enquiry</button>
+        <button id="copySalon" class="secondary" type="button" disabled>Copy enquiry</button>
+        <div class="result" id="salonResult" role="status">Choose a service and preferred time.</div>
+        <span id="salonCopyStatus" class="tiny" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+  <section class="block" id="catalogue">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">02 • Product catalogue</span>
+        <h2>Browse sample products and make enquiries easier.</h2>
+        <p class="dek">Filter a fictional shop's catalogue by price. Preview a question about a product before contacting a real merchant.</p>
+        <p class="note">Sample prices and stock are not real offers. The shop must confirm them.</p>
+      </div>
+      <div class="panel" aria-labelledby="shopHeading">
+        <span class="tag">Sample catalogue</span>
+        <h3 id="shopHeading">Fictional mobile shop</h3>
+        <div class="field"><label for="phoneFilter">Filter by price</label><select id="phoneFilter"><option value="all">All products</option><option value="budget" id="budgetOption">Under Rs 50,000</option><option value="premium" id="premiumOption">Rs 50,000 and above</option></select></div>
+        <div class="grid3" id="phoneItems"></div>
+        <p id="catalogueEmpty" role="status" hidden>No sample products match this filter.</p>
+        <div class="result" id="phoneResult" role="status">Select a product to preview the enquiry.</div>
+        <button id="copyProduct" class="secondary" type="button" disabled>Copy enquiry</button>
+        <span id="productCopyStatus" class="tiny" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+  <section class="block" id="pos">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">03 • Cash counter calculator</span>
+        <h2>Keep sales, money received and the remaining balance separate.</h2>
+        <p class="dek">Add menu items and enter the amount received. The calculator shows any outstanding payment or change due.</p>
+        <p class="note">For training and demonstrations only. This is not a production POS: no tax calculation, receipt issuance, payment processing or persistent sales records.</p>
+      </div>
+      <div class="panel" aria-labelledby="posHeading">
+        <span class="tag">Sample counter</span>
+        <h3 id="posHeading">Fictional restaurant</h3>
+        <div id="orderLines"></div>
+        <div class="field"><label for="cashReceived">Cash received (PKR)</label><input id="cashReceived" type="number" inputmode="numeric" min="0" max="9999999" step="1" value="0"></div>
+        <div class="totals" aria-live="polite">
+          <div><small>Sale total</small><strong id="totalSale">Rs 0</strong></div>
+          <div><small>Received</small><strong id="received">Rs 0</strong></div>
+          <div><small>Due balance</small><strong id="due">Rs 0</strong></div>
+          <div><small>Change due</small><strong id="change">Rs 0</strong></div>
+        </div>
+        <div class="result" id="posResult" role="status">Add items and enter cash received.</div>
+        <hr>
+        <div class="service-links"><button type="button" id="loadExample">Load a sample bill</button><button type="button" class="secondary" id="resetPos">Reset bill</button></div>
+      </div>
+    </div>
+  </section>
+  <section class="block"><div class="wrap"><span class="eyebrow">Make it yours</span><h2>Customize the examples.</h2><p class="dek">Edit the data in <code>src/config.js</code>, change the styling, and adapt one workflow into a starter for a specific business. Review the README before deploying.</p></div></section>
+</main>
+<footer class="foot"><div class="wrap"><p>Small Business Website Starter Kit · Fictional demo data</p><p>Built for learning and adaptation. No real transactions.</p></div></footer>
+<noscript><p class="wrap note">Enable JavaScript to use the interactive demos.</p></noscript>
+</body>
+</html>

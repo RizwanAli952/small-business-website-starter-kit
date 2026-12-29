@@ -1,0 +1,9 @@
+{
+  "name": "small-business-website-starter-kit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Dependency-free, fictional-data starter workflows for small business websites",
+  "scripts": {"test": "node --test tests/*.test.js"},
+  "engines": {"node": ">=18"}
+}
